@@ -5,7 +5,7 @@
 2) Clone eniac-scripts
 #$> git clone git@github.com:C2SM-RCM/eniac-scripts
 3) On kesch:
-#$> eniac-scripts/standalone/nsurf_diag/extract_standalone.sh kesch gcc cpu /project/c14/data-eniac/standalones/nsurf_diag
+#$> eniac-scripts/standalone/nsurf_diag/extract_standalone.sh kesch
 4) Standalone is in standalone/nsurf_diag
 
 ### Run standalone validation test:
