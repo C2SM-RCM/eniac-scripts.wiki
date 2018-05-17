@@ -98,7 +98,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 16) Replace the patches in `eniac-scripts/standalones/nsurf_diag/patches/run/` with the new versions in `standalone/nsurf_diag/eniac_patches`
 
-17) Generally the matches required for running the validation test and generating the serialization data are the same. All the patches in `eniac-scripts/standalones/nsurf_diag/patches/reference` will be applied.
+17) Generally the patches required for running the validation test and generating the serialization data are the same. All the patches in `eniac-scripts/standalones/nsurf_diag/patches/reference` will be applied.
 ```
 #$> cd eniac-scripts/standalones/nsurf_diag
 #$> ln -sr patches/run patches/reference
