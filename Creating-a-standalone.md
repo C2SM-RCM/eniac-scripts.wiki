@@ -106,3 +106,15 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 ```
 
 18) Commit the changes to the `eniac-scripts.git` repository and push to GitHub.
+
+### Creating reference serialization data
+
+1) Run the `create_reference.sh` script to generate reference data with `nproma = 16, 2729, 20480`. The following command used `GCC` as a compiler and runs the `CPU` version on Kesch.
+```
+#$> ./eniac-scripts/standalones/nsurf_diag/create_reference.sh kesch gcc cpu
+```
+
+2) The new serialization data is stored in `experiments/atm_amip_test/ftg`. Current version of the serialization data is stored under `/project/c14/data-eniac/standalones/nsurf_diag`.
+
+3) The directory `/project/c14/data-eniac/standalones/nsurf_diag/experiments/atm_amip_test` contains other files required to run the standalone (generally an empty directory).
+```
