@@ -82,6 +82,19 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 11) _Step 6_: applies all the patches found in `nsurf_diag/patches/extract/finish`
 
-12) _Step 7_:
+12) _Step 7_: extracts a minimal standalone and copies required files into `standalone/nsurf_diag`.
 
-13) _Step 8_: extracts a minimal standalone and copies required files into `standalone/nsurf_diag`.
+13) _Step 8_: reset `icon-eniac.git` repository to starting state. Newly created `standalone/nsurf_diag` and if produced `eniac_patches` directories are left in repository.
+
+14) _Step 9_: generate patches required to create reference data and run the standalone validation. The patches are stored in `standalone/nsurf_diag/eniac_patches`.
+
+15) Replace the patches in `eniac-scripts/standalones/nsurf_diag/patches/run/` with the new versions in `standalone/nsurf_diag/eniac_patches`
+
+16) Generally the matches required for running the validation test and generating the serialization data are the same. All the patches in `eniac-scripts/standalones/nsurf_diag/patches/reference` will be applied.
+```
+#$> cd eniac-scripts/standalones/nsurf_diag
+#$> ln -sr patches/run patches/reference
+#$> cd ../../../
+```
+
+17) Commit the changes to the `eniac-scripts.git` repository and push to GitHub.
