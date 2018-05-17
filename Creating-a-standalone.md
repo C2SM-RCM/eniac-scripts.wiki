@@ -1,10 +1,87 @@
-This short tutorial describes the main steps required to create (or update) a standalone from ICON using the scripts provided in eniac-scripts/standalones.
+This short tutorial describes the main steps required to create (or update) a standalone from ICON using the scripts provided in `eniac-scripts/standalones`.
 
-For this tutorial, a standalone for the nsurf_diag routine in atm_phy_echam/mo_surface_diag.f90 will be created. 
+For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/mo_surface_diag.f90` will be created. 
+
+### Preparing the repositories
+
+1) Clone the `icon-eniac.git` repository
+```
+#$> git clone --recursive git@github.com:C2SM-RMC/icon-eniac.git
+```
+
+2) Clone the `eniac-scripts.git` repository inside icon-eniac
+```
+#$> cd icon-eniac/
+#$> git clone git@github.com:C2SM-RCM/eniac-scripts.git
+```
 
 ### Creating the scripts
 
-1) Create a new directory under `standalones`. By convention, the name of the subroutine used to create the standalone is used.
+1) Change into `eniac-scripts/standalones`
 ```
-#$> mkdir standalones/nsurf_diag
+#$> cd eniac-scripts/standalones/
 ```
+
+2) Create a new directory under `standalones` and initialize it with the scripts from the template. The name of the subroutine used to create the standalone has to be used. A simple script is provided to generate the main scripts based on a template.
+```
+#$> ./common/init_new_standalone.sh nsurf_diag mo_surface_diag atm_phy_echam standalones/nsurf_diag
+```
+
+3) If the standalone does not require the dynamical code, disable existing OpenACC statements.
+```
+#$> ln -rs common/noacc_list.txt nsurf_diag/
+```
+
+4) Create a list of external dependencies, one path per line, in a file named `external_dependencies.txt`
+```
+#$> echo "externals/mtime" >> nsurf_diag/external_dependencies.txt
+```
+
+### Extracting the standalone
+
+1) Move back into the root of `icon-eniac.git`
+```
+#$> cd ../..
+```
+
+2) If you're creating a new standalone or you need to update intermediate patches, use the interactive mode. The following steps assume this is the case.
+```
+#$> export ENIAC_INTERACTIVE=1
+```
+
+3) Start the extraction script providing the machine you're running on (kesch or daint).
+```
+#$> ./eniac-scripts/standalones/nsurf_diag/extract_standalone.sh kesch
+```
+
+4) _Step 1_: clones the FTG tools and configures them to use a modified `icon_standalone` template.
+
+5) _Step 2_: applies all the patches found in `nsurf_diag/patches/extract/init`
+
+6) _Step 3_: configure and build icon and generate the capture code with FTG.
+
+7) If _Step 3_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
+```
+#$> (fix errors)
+#$> ./eniac-scripts/standalones/nsurf_diag/generate_patches.sh kesch extract init 
+#$> (replace patches in eniac-scripts/standalones/nsurf_diag/patches/extract/init with new version from eniac_patches/extract/init)
+#$> /eniac-scripts/standalones/nsurf_diag/extract_standalone.sh kesch # skip steps until Step 3
+```
+
+8) _Step 4_: applies all the patches found in `nsurf_diag/patches/extract/intermezzo`
+
+9) _Step 5_: configure and build icon and generate the replay code with FTG.
+ 
+10) If _Step 5_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
+```
+#$> (fix errors)
+#$> ./eniac-scripts/standalones/nsurf_diag/generate_patches.sh kesch extract intermezzo 
+#$> (replace patches in eniac-scripts/standalones/nsurf_diag/patches/extract/intermezzo with new version from eniac_patches/extract/intermezzo)
+#$> /eniac-scripts/standalones/nsurf_diag/extract_standalone.sh kesch # skip steps until Step 5
+```
+
+11) _Step 6_: applies all the patches found in `nsurf_diag/patches/extract/finish`
+
+12) _Step 7_:
+
+13) _Step 8_: extracts a minimal standalone and copies required files into `standalone/nsurf_diag`.
