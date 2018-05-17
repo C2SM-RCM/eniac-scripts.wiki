@@ -60,7 +60,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 6) _Step 3_: configure and build icon and generate the capture code with FTG.
 
-7) If _Step 3_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
+7) If _Step 2_ or _3_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
 ```
 #$> (fix errors)
 #$> ./eniac-scripts/standalones/nsurf_diag/generate_patches.sh kesch extract init 
@@ -72,7 +72,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 9) _Step 5_: configure and build icon and generate the replay code with FTG.
  
-10) If _Step 5_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
+10) If _Step 4_ or _5_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
 ```
 #$> (fix errors)
 #$> ./eniac-scripts/standalones/nsurf_diag/generate_patches.sh kesch extract intermezzo 
@@ -80,21 +80,29 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 #$> /eniac-scripts/standalones/nsurf_diag/extract_standalone.sh kesch # skip steps until Step 5
 ```
 
-11) _Step 6_: applies all the patches found in `nsurf_diag/patches/extract/finish`
+11) _Step 6_: applies all the patches found in `nsurf_diag/patches/extract/finish` 
 
-12) _Step 7_: extracts a minimal standalone and copies required files into `standalone/nsurf_diag`.
+12) If _Step 6_ was successful continue with next step. Otherwise, fix the compilation errors, generate the new patches and update the `eniac-scripts.git` repository.
+```
+#$> (fix errors)
+#$> ./eniac-scripts/standalones/nsurf_diag/generate_patches.sh kesch extract intermezzo 
+#$> (replace patches in eniac-scripts/standalones/nsurf_diag/patches/extract/intermezzo with new version from eniac_patches/extract/intermezzo)
+#$> /eniac-scripts/standalones/nsurf_diag/extract_standalone.sh kesch # skip steps until Step 5
+```
 
-13) _Step 8_: reset `icon-eniac.git` repository to starting state. Newly created `standalone/nsurf_diag` and if produced `eniac_patches` directories are left in repository.
+13) _Step 7_: extracts a minimal standalone and copies required files into `standalone/nsurf_diag`.
 
-14) _Step 9_: generate patches required to create reference data and run the standalone validation. The patches are stored in `standalone/nsurf_diag/eniac_patches`.
+14) _Step 8_: reset `icon-eniac.git` repository to starting state. Newly created `standalone/nsurf_diag` and if produced `eniac_patches` directories are left in repository.
 
-15) Replace the patches in `eniac-scripts/standalones/nsurf_diag/patches/run/` with the new versions in `standalone/nsurf_diag/eniac_patches`
+15) _Step 9_: generate patches required to create reference data and run the standalone validation. The patches are stored in `standalone/nsurf_diag/eniac_patches`.
 
-16) Generally the matches required for running the validation test and generating the serialization data are the same. All the patches in `eniac-scripts/standalones/nsurf_diag/patches/reference` will be applied.
+16) Replace the patches in `eniac-scripts/standalones/nsurf_diag/patches/run/` with the new versions in `standalone/nsurf_diag/eniac_patches`
+
+17) Generally the matches required for running the validation test and generating the serialization data are the same. All the patches in `eniac-scripts/standalones/nsurf_diag/patches/reference` will be applied.
 ```
 #$> cd eniac-scripts/standalones/nsurf_diag
 #$> ln -sr patches/run patches/reference
 #$> cd ../../../
 ```
 
-17) Commit the changes to the `eniac-scripts.git` repository and push to GitHub.
+18) Commit the changes to the `eniac-scripts.git` repository and push to GitHub.
