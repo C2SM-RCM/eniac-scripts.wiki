@@ -127,4 +127,4 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 #$> ./eniac-scripts/standalones/nsurf_diag/run_standalone_test.sh kesch gcc cpu /project/c14/data-eniac/standalones/nsurf_diag
 ```
 
-2) The results from _Serialbox2_'s `compare.py` are summarized on standard output. The full validation output is stored in the `experiments/atm_amip_test/validation_nproma_###.result` files. The output data from the standalone is store in `experiments/atm_amip_test/ftg` and the input data and output reference data are copied (_rsync_'d) to `${SCRATCH}/data/icon-eniac/sa_nsurf_diag/ftg/gcc/kesch/nproma_###`.
+2) The results from _Serialbox2_'s `compare.py` are summarized on standard output. The full validation output is stored in the `experiments/atm_amip_test/validation_nproma_###.result` files. The output data from the standalone is stored in `experiments/atm_amip_test/ftg` and the input data and output reference data are copied (_rsync_'d) to `${SCRATCH}/data/icon-eniac/sa_nsurf_diag/ftg/gcc/kesch/nproma_###`.
