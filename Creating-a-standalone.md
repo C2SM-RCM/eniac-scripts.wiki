@@ -24,7 +24,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 2) Create a new directory under `standalones` and initialize it with the scripts from the template. The name of the subroutine used to create the standalone has to be used. A simple script is provided to generate the main scripts based on a template.
 ```
-#$> ./common/init_new_standalone.sh nsurf_diag mo_surface_diag atm_phy_echam standalones/nsurf_diag
+#$> ./common/init_new_standalone.sh nsurf_diag mo_surface_diag atm_phy_echam nsurf_diag
 ```
 
 3) If the standalone does not require the dynamical code, disable existing _OpenACC_ statements.
