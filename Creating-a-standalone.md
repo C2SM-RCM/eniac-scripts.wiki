@@ -111,7 +111,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 ### Creating reference serialization data
 
-1) Run the `create_reference.sh` script to generate reference data with `nproma = 16, 2729, 20480`. The following command used _GCC_ as a compiler and runs the _CPU_ version on _Kesch_.
+1) Run the `create_reference.sh` script to generate reference data for different values of nproma. The values used to generate the data is read from the `nproma_list.txt` file (default setup runs `nproma = 16, 2729, 20480`). The following command used _GCC_ as a compiler and runs the _CPU_ version on _Kesch_.
 ```
 #$> ./eniac-scripts/standalones/nsurf_diag/create_reference.sh kesch gcc cpu
 ```
