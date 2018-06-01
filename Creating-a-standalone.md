@@ -111,6 +111,12 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 ### Creating reference serialization data
 
+0) SLURM submission credentials and partition can be overwritten by exporting `SBATCH_ACCOUNT and `SBATCH_PARTITION`
+```
+#$> export SBATCH_ACCOUNT=g110
+#$> export SBATCH_PARTITION=debug
+```
+
 1) Run the `create_reference.sh` script to generate reference data for different values of nproma. The values used to generate the data is read from the `nproma_list.txt` file (default setup runs `nproma = 16, 2729, 20480`). The following command used _GCC_ as a compiler and runs the _CPU_ version on _Kesch_.
 ```
 #$> ./eniac-scripts/standalones/nsurf_diag/create_reference.sh kesch gcc cpu
@@ -121,6 +127,12 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 3) The directory `/project/c14/data-eniac/standalones/nsurf_diag/experiments/atm_amip_test` contains other files required to run the standalone (generally an empty directory).
 
 ### Running standalone validation test
+
+0) SLURM submission credentials and partition can be overwritten by exporting `SBATCH_ACCOUNT and `SBATCH_PARTITION`
+```
+#$> export SBATCH_ACCOUNT=g110
+#$> export SBATCH_PARTITION=debug
+```
 
 1) Run the `run_standalone_test.sh` script in order to perform a validation run of the standalone against known reference data.
 ```
