@@ -6,7 +6,7 @@ For this tutorial, a standalone for the `nsurf_diag` routine in `atm_phy_echam/m
 
 1) Clone the `icon-eniac.git` repository
 ```
-#$> git clone --recursive git@github.com:C2SM-RMC/icon-eniac.git
+#$> git clone --recursive git@github.com:C2SM-RCM/icon-eniac.git
 ```
 
 2) Clone the `eniac-scripts.git` repository inside icon-eniac
